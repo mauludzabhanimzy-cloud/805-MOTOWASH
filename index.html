@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>805 MOTOWASH</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<header class="header">
+<div class="logo-box">
+<h1>805 MOTOWASH</h1>
+<p>Sistem Manajemen Keuangan</p>
+</div>
+</header>
+
+<div class="container">
+
+<!-- INPUT TRANSAKSI -->
+<section class="input-section">
+
+<div class="card form-card">
+<h2>🚗 Input Transaksi</h2>
+
+<label>Tanggal</label>
+<input type="date" id="tanggalTransaksi">
+
+<select id="layanan" onchange="updateTarif()">
+<option value="">Pilih Kendaraan</option>
+<option value="motor_kecil">Motor Kecil</option>
+<option value="motor_besar">Motor Besar</option>
+<option value="mobil">Mobil</option>
+<option value="motor_sendiri">Motor Sendiri</option>
+<option value="mobil_sendiri">Mobil Sendiri</option>
+</select>
+
+<div class="detail-box">
+<div>Tarif <span id="tarif">Rp 0</span></div>
+<div>Upah Pegawai <span id="upah">Rp 0</span></div>
+<div>Pemilik <span id="pemilik">Rp 0</span></div>
+</div>
+
+<button id="btnTransaksi">Simpan Transaksi</button>
+</div>
+
+<!-- INPUT PENGELUARAN -->
+<div class="card form-card">
+<h2>💸 Input Pengeluaran</h2>
+
+<label>Tanggal</label>
+<input type="date" id="tanggalPengeluaran">
+
+<input type="text" id="keterangan" placeholder="Keterangan">
+<input type="number" id="nominal" placeholder="Nominal">
+
+<button id="btnPengeluaran">Simpan Pengeluaran</button>
+</div>
+
+</section>
+
+<!-- FILTER DASHBOARD -->
+<section>
+
+<div class="card form-card">
+
+<h2>📅 Filter Dashboard</h2>
+
+<label>Bulan</label>
+<select id="filterBulan">
+<option value="0">Januari</option>
+<option value="1">Februari</option>
+<option value="2">Maret</option>
+<option value="3">April</option>
+<option value="4">Mei</option>
+<option value="5">Juni</option>
+<option value="6">Juli</option>
+<option value="7">Agustus</option>
+<option value="8">September</option>
+<option value="9">Oktober</option>
+<option value="10">November</option>
+<option value="11">Desember</option>
+</select>
+
+<label>Minggu</label>
+<select id="filterMinggu">
+<option value="1">Minggu 1 (1 - 7)</option>
+<option value="2">Minggu 2 (8 - 14)</option>
+<option value="3">Minggu 3 (15 - 21)</option>
+<option value="4">Minggu 4 (22 - Akhir Bulan)</option>
+</select>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD MINGGUAN -->
+<section>
+
+<h2 class="section-title">📊 Dashboard Mingguan</h2>
+
+<div class="dashboard-grid">
+
+<div class="card stat-card">
+<h3>Omzet</h3>
+<h1 id="omzetMinggu">Rp 0</h1>
+</div>
+
+<div class="card stat-card">
+<h3>Pengeluaran</h3>
+<h1 id="pengeluaranMinggu">Rp 0</h1>
+</div>
+
+<div class="card stat-card">
+<h3>Pegawai</h3>
+<h1 id="pegawaiMinggu">Rp 0</h1>
+</div>
+
+<div class="card stat-card">
+<h3>Pemilik</h3>
+<h1 id="pemilikMinggu">Rp 0</h1>
+</div>
+
+<div class="card stat-card">
+<h3>Laba</h3>
+<h1 id="labaMinggu">Rp 0</h1>
+</div>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD BULANAN -->
+<section>
+
+<h2 class="section-title">📈 Dashboard Bulanan</h2>
+
+<div class="dashboard-grid">
+
+<div class="card stat-card">
+<h3>Omzet</h3>
+<h1 id="omzetBulan">Rp 0</h1>
+</div>
+
+<div class="card stat-card">
+<h3>Pengeluaran</h3>
+<h1 id="pengeluaranBulan">Rp 0</h1>
+</div>
+
+<div class="card stat-card">
+<h3>Pegawai</h3>
+<h1 id="pegawaiBulan">Rp 0</h1>
+</div>
+
+<div class="card stat-card">
+<h3>Pemilik</h3>
+<h1 id="pemilikBulan">Rp 0</h1>
+</div>
+
+<div class="card stat-card">
+<h3>Laba</h3>
+<h1 id="labaBulan">Rp 0</h1>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<footer class="footer">
+<p>© 2026 805 MOTOWASH</p>
+<p>Dashboard Keuangan Terintegrasi</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
